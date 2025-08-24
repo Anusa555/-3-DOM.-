@@ -1,0 +1,55 @@
+<div id="app"></div>
+
+<style>
+.fire {
+  background-color: crimson;
+  color: white;
+}
+.water {
+  background-color: dodgerblue;
+  color: white;
+}
+.earth {
+  background-color: forestgreen;
+  color: white;
+}
+</style>
+
+<script>
+const app = document.querySelector("#app")
+const names = ["ม้วนคาถาไฟ", "ม้วนคาถาน้ำ", "ม้วนคาถาดิน"]
+
+function renderInventory() {
+  const ul = document.createElement("ul")
+  app.appendChild(ul)
+
+  const scrolls = names.map(name => {
+    const element = name.replace("ม้วนคาถา", "")
+    return { name, element }
+  })
+
+  scrolls.forEach(scroll => {
+    const li = document.createElement("li")
+    li.textContent = scroll.name
+    li.dataset.element = scroll.element
+    ul.appendChild(li)
+  })
+
+  const classMap = {
+    "ไฟ": "fire",
+    "น้ำ": "water",
+    "ดิน": "earth"
+  }
+
+  ul.addEventListener("click", e => {
+    const li = e.target.closest("li")
+    if (!li) return
+
+    const element = li.dataset.element
+    const className = classMap[element]
+
+    li.classList.toggle(className)
+  })
+}
+renderInventory()
+</script>
